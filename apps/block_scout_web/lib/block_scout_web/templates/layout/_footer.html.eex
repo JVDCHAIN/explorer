@@ -1,0 +1,102 @@
+<footer class="footer">
+  <div class="footer-body container">
+    <div class="row">
+        <div class="col-xs-12 col-lg-6">
+        <%= if logo_footer() do %>
+        <img  src="/images/footer-logo.png" alt="<%= subnetwork_title() %>" height="30"/>
+        <% end %>
+            <div class="footer-social-icons" style="margin-top: 10px;">
+                <a href="#" rel="noreferrer" target="_blank" class="footer-social-icon" title='<%= gettext("Facebook") %>'>
+                    <div class="footer-social-icon-container"><img src="/images/facebook.png"></div>
+                </a>
+                <a href="#" rel="noreferrer" target="_blank" class="footer-social-icon" title='<%= gettext("Telegram") %>'>
+                    <div class="footer-social-icon-container"><img src="/images/telegram.png"></div>
+                </a>
+                <a href="#" rel="noreferrer" target="_blank" class="footer-social-icon" title='<%= gettext("X") %>'>
+                    <div class="footer-social-icon-container"><img src="/images/x.png"></div>
+                </a>
+                <a href="#" rel="noreferrer" target="_blank" class="footer-social-icon" title='<%= gettext("Youtube") %>'>
+                    <div class="footer-social-icon-container"><img src="/images/youtube.png"></div>
+                </a>
+            </div>
+        </div>
+
+
+      <div class="col-xs-12 col-lg-6">
+        <button type="button" class="btn-dark float-right" onclick="addNetwork('web3');">
+          <img class="mr-1" width="15" src="/images/metamask.svg" alt="Metamask"> Add JVDEGCR Network
+      </button>
+      </div>
+      <div class="col-xs-12 col-lg-12">
+
+      </div>
+  </div>
+</footer>
+<script src="/js/web3-utils.min.js"></script>
+<script src="/js/web3-eth.min.js"></script>
+<script src="/js/web3-providers-http.min.js"></script>
+<script type="text/javascript">
+        var eth;
+        var isTestnet = 'false';
+
+        async function addNetwork(type) {
+
+            if (type === 'web3') {
+                if (typeof ethereum !== 'undefined') {
+                    eth = new Web3Eth(ethereum);
+                } else if (typeof web3 !== 'undefined') {
+                    eth = new Web3Eth(web3.givenProvider);
+                } else {
+                    eth = new Web3Eth(ethereum);
+                }
+            }
+
+            if (typeof eth !== 'undefined') {
+                var network = 0;
+                network = await eth.net.getId();
+                netID = network.toString();
+                var params;
+                if (isTestnet == "false") {
+                    if (netID == "31794") {
+                        alert("JVDEGCR Network has already been added to Metamask.");
+                        return;
+                    } else {
+                        params = [{
+                            chainId: '0x7C32',
+                            chainName: 'JVDEGCR Mainnet',
+                            nativeCurrency: {
+                                name: 'JVDEGCR Mainnet',
+                                symbol: 'JVD',
+                                decimals: 18
+                            },
+                            rpcUrls: ['https://mainnet-rpc.jvdegcr.com'],
+                            blockExplorerUrls: ['https://explorer.jvdegcr.com']
+                        }]
+                    }
+                } else {
+                    if (netID == "13568") {
+                        alert("JVDEGCR Testnet has already been added to Metamask.");
+                        return;
+                    } else {
+                        params = [{
+                            chainId: '0x3500',
+                            chainName: 'JVDEGCR Testnet',
+                            nativeCurrency: {
+                                name: 'JVDEGCR Testnet',
+                                symbol: 'JVD',
+                                decimals: 18
+                            },
+                            rpcUrls: ['https://testnet-rpc.jvdegcr.com'],
+                            blockExplorerUrls: ['https://testnet-explorer.jvdegcr.com']
+                        }]
+                    }
+                }
+
+                window.ethereum.request({ method: 'wallet_addEthereumChain', params })
+                    .then(() => console.log('Success'))
+                    .catch((error) => console.log("Error", error.message));
+            } else {
+                alert('Unable to locate a compatible web3 browser!');
+            }
+        }
+    </script>
